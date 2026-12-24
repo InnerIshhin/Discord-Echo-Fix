@@ -1,5 +1,11 @@
 <Project>
   <PropertyGroup>
+    <!-- Pin the package version. The release workflow sets env VERSION=v1.2.1
+         for the GitHub Release tag, and MSBuild imports environment variables
+         as properties, so without this the test project (which sets no
+         Version of its own) inherits "v1.2.1" and NuGet restore fails with
+         "'v1.2.1' is not a valid version string". -->
+    <Version>1.2.1</Version>
     <NuGetAudit>false</NuGetAudit>
     <RestoreEnableAudit>false</RestoreEnableAudit>
   </PropertyGroup>
