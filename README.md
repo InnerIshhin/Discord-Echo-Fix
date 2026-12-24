@@ -1,5 +1,7 @@
 # Discord Echo Fix
 
+English | [العربية](README.ar.md)
+
 <img src="https://github.com/InnerIshhin/Discord-Echo-Fix/releases/download/v1.2.1/logo.png" width="160" alt="Discord Echo Fix logo">
 
 Sharing your **entire screen** in Discord with **SteelSeries Sonar** makes viewers hear your microphone twice. This app fixes that — install once and forget it.
