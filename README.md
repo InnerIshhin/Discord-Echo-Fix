@@ -64,4 +64,4 @@ Note: `assets/app.ico.b64` and `assets/logo.png.b64` are the app icon and logo s
 
 ## Credits
 
-Built with [Muse](https://muse.ai), Meta's personal AI agent — designed and iterated with Eyad.
+Built with [Muse](https://muse.ai), Meta's personal AI agent.

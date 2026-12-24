@@ -76,5 +76,4 @@ C# source code.
 
 Credits
 -------
-Built with Muse (https://muse.ai), Meta's personal AI agent —
-designed and iterated with Eyad.
+Built with Muse (https://muse.ai), Meta's personal AI agent.
