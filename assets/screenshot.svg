@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="440" height="320" viewBox="0 0 440 320" font-family="'Segoe UI Variable Text','Segoe UI',system-ui,sans-serif">
+  <rect x="0.5" y="0.5" width="439" height="319" rx="10" fill="#111113" stroke="#2e2e34"/>
+  <text x="220" y="58" text-anchor="middle" font-size="27" font-weight="700" fill="#f2f2f5">Discord Echo Fix</text>
+  <text x="220" y="85" text-anchor="middle" font-size="13" fill="#f2f2f5">Discord Entire Screen echo fix for SteelSeries Sonar</text>
+  <circle cx="133" cy="125" r="5" fill="#22c55e"/>
+  <text x="146" y="130" font-size="14" fill="#f2f2f5">Active — Discord muted</text>
+  <rect x="36" y="158" width="176" height="56" rx="14" fill="#4a2026" stroke="#632c34"/>
+  <text x="124" y="192" text-anchor="middle" font-size="18" font-weight="700" fill="#e8b4ba">Remove</text>
+  <rect x="228" y="158" width="176" height="56" rx="14" fill="#178a4c" stroke="#178a4c"/>
+  <text x="316" y="192" text-anchor="middle" font-size="18" font-weight="700" fill="#ffffff">Install</text>
+  <text x="88" y="258" text-anchor="middle" font-size="14" font-weight="700" fill="#f2f2f5">Pause</text>
+  <text x="205" y="258" text-anchor="middle" font-size="14" font-weight="700" fill="#f2f2f5">Check status</text>
+  <text x="337" y="258" text-anchor="middle" font-size="14" font-weight="700" fill="#f2f2f5">Copy details</text>
+</svg>
