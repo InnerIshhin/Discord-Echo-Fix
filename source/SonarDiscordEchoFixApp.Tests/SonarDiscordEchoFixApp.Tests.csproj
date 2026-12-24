@@ -9,7 +9,4 @@
   <ItemGroup>
     <Compile Include="..\SonarDiscordEchoFixApp\Logic.cs" Link="Logic.cs" />
   </ItemGroup>
-  <Target Name="CiDiagnostics" BeforeTargets="Restore">
-    <Error Text="CI-DIAG SDK=$(NETCoreSdkVersion) TFM=$(TargetFramework) MSBuild=$(MSBuildVersion) OS=$(OS)" />
-  </Target>
 </Project>
