@@ -61,3 +61,7 @@ The `scripts` folder contains the original `.cmd`/`.ps1` files (`Install.cmd`, `
 The full C# source is in [`source/`](source/). The release zip is built automatically by GitHub Actions ([`.github/workflows/release.yml`](.github/workflows/release.yml)) on every push to `main`: it decodes the icon/logo assets, runs the logic tests, publishes a self-contained single-file `win-x64` exe with .NET 8, and attaches the zip to the GitHub Release.
 
 Note: `assets/app.ico.b64` and `assets/logo.png.b64` are the app icon and logo stored as base64 text; the workflow decodes them into place before building.
+
+## Credits
+
+Built with [Muse](https://muse.ai), Meta's personal AI agent — designed and iterated with Eyad.

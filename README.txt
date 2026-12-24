@@ -73,3 +73,8 @@ The scripts folder contains the original .cmd/.ps1 files
 (Install.cmd, Disable.cmd, Enable.cmd, Uninstall.cmd, Diagnose.cmd)
 if you prefer not to use the app. The source folder has the full
 C# source code.
+
+Credits
+-------
+Built with Muse (https://muse.ai), Meta's personal AI agent —
+designed and iterated with Eyad.
