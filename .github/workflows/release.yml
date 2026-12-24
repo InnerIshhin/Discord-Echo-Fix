@@ -1,0 +1,81 @@
+name: Build and release
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: release
+  cancel-in-progress: false
+
+env:
+  VERSION: v1.2.1
+
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 8.0.x
+
+      - name: Decode icon and logo assets
+        shell: pwsh
+        run: |
+          function Decode-B64($src, $dst) {
+            $b64 = (Get-Content -Raw $src) -replace '\s', ''
+            [IO.File]::WriteAllBytes($dst, [Convert]::FromBase64String($b64))
+          }
+          Decode-B64 assets/app.ico.b64 source/SonarDiscordEchoFixApp/app.ico
+          Decode-B64 assets/logo.png.b64 logo.png
+
+      - name: Run logic tests
+        shell: pwsh
+        run: dotnet run --project source/SonarDiscordEchoFixApp.Tests -c Release
+
+      - name: Publish app
+        shell: pwsh
+        run: >
+          dotnet publish source/SonarDiscordEchoFixApp -c Release -r win-x64
+          --self-contained true -p:PublishSingleFile=true -o publish
+
+      - name: Assemble package
+        shell: pwsh
+        run: |
+          $pkg = "package/Discord Echo Fix"
+          New-Item -ItemType Directory -Force $pkg | Out-Null
+          Copy-Item "publish/Discord Echo Fix.exe" $pkg
+          Copy-Item README.txt $pkg
+          Copy-Item logo.png $pkg
+          Copy-Item scripts "$pkg/scripts" -Recurse
+          Copy-Item source "$pkg/source" -Recurse
+          Get-ChildItem "$pkg/source" -Recurse -Directory |
+            Where-Object { $_.Name -in 'bin', 'obj' } |
+            Remove-Item -Recurse -Force
+          Compress-Archive -Path $pkg -DestinationPath "Discord Echo Fix.zip" -Force
+          Get-Item "Discord Echo Fix.zip" | Format-List Name, Length
+
+      - name: Publish GitHub Release
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          $notes = @"
+          Discord Echo Fix $env:VERSION
+
+          Fixes duplicated microphone audio (echo) when sharing your entire screen in Discord while using SteelSeries Sonar.
+
+          Download **Discord Echo Fix.zip**, extract it, run the app, and click Install. See the README for details. Windows SmartScreen may warn because the app is unsigned: click "More info", then "Run anyway".
+          "@
+          gh release view $env:VERSION *> $null
+          if ($LASTEXITCODE -eq 0) {
+            gh release upload $env:VERSION "Discord Echo Fix.zip" logo.png --clobber
+          } else {
+            gh release create $env:VERSION "Discord Echo Fix.zip" logo.png --title "Discord Echo Fix $env:VERSION" --notes $notes
+          }
