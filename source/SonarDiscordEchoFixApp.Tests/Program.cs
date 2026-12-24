@@ -9,7 +9,7 @@ internal static class Program
     private static void Check(bool condition, string name)
     {
         if (condition) { _passed++; Console.WriteLine("PASS " + name); }
-        else { _failed++; Console.WriteLine("FAIL " + name); }
+        else { _failed++; Console.WriteLine("FAIL " + name); Console.WriteLine("::error::Test failed: " + name); }
     }
 
     private static int Main()
