@@ -1,0 +1,31 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net8.0-windows</TargetFramework>
+    <UseWindowsForms>true</UseWindowsForms>
+    <EnableWindowsTargeting>true</EnableWindowsTargeting>
+    <ImplicitUsings>disable</ImplicitUsings>
+    <Nullable>disable</Nullable>
+    <AssemblyName>Discord Echo Fix</AssemblyName>
+    <RootNamespace>SonarDiscordEchoFixApp</RootNamespace>
+    <Version>1.2.1</Version>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+    <ApplicationIcon>app.ico</ApplicationIcon>
+  </PropertyGroup>
+  <!-- The verified scripts, embedded in the exe and written to
+       %LOCALAPPDATA%\SonarDiscordEchoFix\ on Install. -->
+  <ItemGroup>
+    <EmbeddedResource Include="app.ico" LogicalName="AppIcon" />
+    <EmbeddedResource Include="..\..\scripts\SonarDiscordEchoFix.ps1" LogicalName="Scripts.SonarDiscordEchoFix.ps1" />
+    <EmbeddedResource Include="..\..\scripts\Install.ps1" LogicalName="Scripts.Install.ps1" />
+    <EmbeddedResource Include="..\..\scripts\Install.cmd" LogicalName="Scripts.Install.cmd" />
+    <EmbeddedResource Include="..\..\scripts\Disable.ps1" LogicalName="Scripts.Disable.ps1" />
+    <EmbeddedResource Include="..\..\scripts\Disable.cmd" LogicalName="Scripts.Disable.cmd" />
+    <EmbeddedResource Include="..\..\scripts\Enable.ps1" LogicalName="Scripts.Enable.ps1" />
+    <EmbeddedResource Include="..\..\scripts\Enable.cmd" LogicalName="Scripts.Enable.cmd" />
+    <EmbeddedResource Include="..\..\scripts\Uninstall.ps1" LogicalName="Scripts.Uninstall.ps1" />
+    <EmbeddedResource Include="..\..\scripts\Uninstall.cmd" LogicalName="Scripts.Uninstall.cmd" />
+    <EmbeddedResource Include="..\..\scripts\Diagnose.cmd" LogicalName="Scripts.Diagnose.cmd" />
+    <EmbeddedResource Include="..\..\scripts\README.txt" LogicalName="Scripts.README.txt" />
+  </ItemGroup>
+</Project>
